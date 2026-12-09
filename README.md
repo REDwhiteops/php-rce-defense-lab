@@ -53,6 +53,33 @@ python3 detector/scan.py --path ./samples --json
 python3 detector/scan.py --path ./samples --fail-on high
 ```
 
+## Example Output
+```text
+PHP RCE/Webshell Indicator Scan
+Target: /tmp/gh-work/php-rce-defense-lab/samples
+============================================================
+[CRITICAL] CORRELATED_INPUT_AND_EXEC - suspicious/command-exec-fixture.php:1
+  File contains both user input and dynamic execution/command functions (high-risk combination)
+  > Correlation: user input + execution sink found in same file
+[CRITICAL] PHP_DYNAMIC_EVAL - suspicious/obfuscated-eval-fixture.php:6
+  Dynamic code execution primitive (eval/assert/create_function)
+  > // eval($code); // intentionally disabled
+[HIGH] PHP_EXEC_FUNCTION - suspicious/command-exec-fixture.php:5
+  Potential command execution function
+  > // system($cmd); // intentionally disabled
+...
+Summary:
+  Total findings : 11
+  Affected files : 4
+  Max severity   : critical
+  By severity    : {'low': 0, 'medium': 4, 'high': 4, 'critical': 3}
+```
+
+A full JSON example is available at `examples/scan-report.example.json`.
+
+## CI
+A GitHub Actions workflow (`.github/workflows/tests.yml`) runs the detector tests on push/PR.
+
 ### Options
 - `--path <dir>`: directory to scan (required)
 - `--json`: output JSON

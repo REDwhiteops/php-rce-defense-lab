@@ -1,0 +1,114 @@
+{
+  "tool": "php-rce-defense-lab/scanner",
+  "root": "/tmp/gh-work/php-rce-defense-lab/samples",
+  "scanned_files": 5,
+  "summary": {
+    "total_findings": 11,
+    "affected_files": 4,
+    "max_severity": "critical",
+    "by_severity": {
+      "low": 0,
+      "medium": 4,
+      "high": 4,
+      "critical": 3
+    },
+    "by_rule": {
+      "CORRELATED_INPUT_AND_EXEC": 2,
+      "PHP_DYNAMIC_EVAL": 1,
+      "PHP_EXEC_FUNCTION": 2,
+      "PHP_INCLUDE_USER_INPUT": 1,
+      "PHP_OBFUSCATION": 1,
+      "PHP_USER_INPUT": 4
+    }
+  },
+  "findings": [
+    {
+      "rule_id": "CORRELATED_INPUT_AND_EXEC",
+      "severity": "critical",
+      "description": "File contains both user input and dynamic execution/command functions (high-risk combination)",
+      "file": "suspicious/command-exec-fixture.php",
+      "line": 1,
+      "excerpt": "Correlation: user input + execution sink found in same file"
+    },
+    {
+      "rule_id": "CORRELATED_INPUT_AND_EXEC",
+      "severity": "critical",
+      "description": "File contains both user input and dynamic execution/command functions (high-risk combination)",
+      "file": "suspicious/obfuscated-eval-fixture.php",
+      "line": 1,
+      "excerpt": "Correlation: user input + execution sink found in same file"
+    },
+    {
+      "rule_id": "PHP_DYNAMIC_EVAL",
+      "severity": "critical",
+      "description": "Dynamic code execution primitive (eval/assert/create_function)",
+      "file": "suspicious/obfuscated-eval-fixture.php",
+      "line": 6,
+      "excerpt": "// eval($code); // intentionally disabled"
+    },
+    {
+      "rule_id": "PHP_EXEC_FUNCTION",
+      "severity": "high",
+      "description": "Potential command execution function",
+      "file": "suspicious/command-exec-fixture.php",
+      "line": 5,
+      "excerpt": "// system($cmd); // intentionally disabled"
+    },
+    {
+      "rule_id": "PHP_EXEC_FUNCTION",
+      "severity": "high",
+      "description": "Potential command execution function",
+      "file": "suspicious/command-exec-fixture.php",
+      "line": 6,
+      "excerpt": "// passthru($cmd); // intentionally disabled"
+    },
+    {
+      "rule_id": "PHP_INCLUDE_USER_INPUT",
+      "severity": "high",
+      "description": "Dynamic include/require with variable/superglobal (possible LFI/RCE chain)",
+      "file": "suspicious/dynamic-include-fixture.php",
+      "line": 4,
+      "excerpt": "// include($page); // intentionally disabled (LFI/RCE chain indicator)"
+    },
+    {
+      "rule_id": "PHP_OBFUSCATION",
+      "severity": "high",
+      "description": "Obfuscation/decoding function often used to hide payloads",
+      "file": "suspicious/obfuscated-eval-fixture.php",
+      "line": 5,
+      "excerpt": "$code = base64_decode($payload);"
+    },
+    {
+      "rule_id": "PHP_USER_INPUT",
+      "severity": "medium",
+      "description": "User-controlled superglobal reference",
+      "file": "benign/index.php",
+      "line": 4,
+      "excerpt": "$name = isset($_GET['name']) ? htmlspecialchars($_GET['name'], ENT_QUOTES, 'UTF-8') : 'Guest';"
+    },
+    {
+      "rule_id": "PHP_USER_INPUT",
+      "severity": "medium",
+      "description": "User-controlled superglobal reference",
+      "file": "suspicious/command-exec-fixture.php",
+      "line": 4,
+      "excerpt": "$cmd = $_GET['cmd'];"
+    },
+    {
+      "rule_id": "PHP_USER_INPUT",
+      "severity": "medium",
+      "description": "User-controlled superglobal reference",
+      "file": "suspicious/dynamic-include-fixture.php",
+      "line": 3,
+      "excerpt": "$page = $_GET['page'];"
+    },
+    {
+      "rule_id": "PHP_USER_INPUT",
+      "severity": "medium",
+      "description": "User-controlled superglobal reference",
+      "file": "suspicious/obfuscated-eval-fixture.php",
+      "line": 4,
+      "excerpt": "$payload = $_POST['payload'];"
+    }
+  ]
+}
